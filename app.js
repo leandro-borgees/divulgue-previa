@@ -15,8 +15,12 @@ function cartao(foto) {
   img.height = foto.h;
   img.alt = ""; // o nome logo abaixo já descreve o botão
   img.sizes = "(max-width: 700px) 50vw, 280px";
-  img.srcset = `fotos/web/${foto.id}-480.jpg 480w, fotos/web/${foto.id}-1080.jpg 1080w`;
-  img.src = `fotos/web/${foto.id}-480.jpg`;
+  if (foto.corte) {
+    img.src = `fotos/web/${foto.id}-card.jpg`;
+  } else {
+    img.srcset = `fotos/web/${foto.id}-480.jpg 480w, fotos/web/${foto.id}-1080.jpg 1080w`;
+    img.src = `fotos/web/${foto.id}-480.jpg`;
+  }
   const nome = document.createElement("span");
   nome.textContent = foto.nome;
   const quadro = document.createElement("span");
