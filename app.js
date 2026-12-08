@@ -63,15 +63,28 @@ function mostrarMarcas() {
   el("marcas-titulo").textContent = SITE.tituloMarcas;
   el("marcas-lista").replaceChildren(...SITE.marcas.map((marca) => {
     const li = document.createElement("li");
-    if (!marca.logo) {
-      li.textContent = marca.nome;
+    let sinal;
+    if (marca.logo) {
+      sinal = document.createElement("img");
+      sinal.src = marca.logo;
+      sinal.alt = marca.nome;
+      sinal.loading = "lazy";
+    } else {
+      sinal = document.createElement("span");
+      sinal.textContent = marca.nome;
+    }
+    const foto = SITE.fotos.find((f) => f.id === marca.trabalho);
+    if (!foto) {
+      li.append(sinal);
       return li;
     }
-    const img = document.createElement("img");
-    img.src = marca.logo;
-    img.alt = marca.nome;
-    img.loading = "lazy";
-    li.append(img);
+    const botao = document.createElement("button");
+    botao.type = "button";
+    const ver = document.createElement("small");
+    ver.textContent = "Ver trabalho";
+    botao.append(sinal, ver);
+    botao.addEventListener("click", () => abrir(foto, botao));
+    li.append(botao);
     return li;
   }));
   el("marcas").hidden = false;
@@ -92,6 +105,8 @@ el("ver-todos").addEventListener("click", () => {
   desenhar();
   el("galeria").children[antes]?.querySelector("button").focus();
 });
+
+el("destaque-pedir").href = linkOrcamento(SITE.whatsapp, SITE.instagram, "Kit de cadernos e caneta Banestes");
 
 for (const a of document.querySelectorAll(".geral")) a.href = linkOrcamento(SITE.whatsapp, SITE.instagram);
 

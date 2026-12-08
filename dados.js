@@ -6,19 +6,14 @@ const SITE = {
   // destaque: true aparece de início; o resto fica em "Ver todos os trabalhos".
   // Imagens: fotos/web/<id>-480.jpg e <id>-1080.jpg
   // corte: true usa o recorte fotos/web/<id>-card.jpg na grade (a ampliação mostra a foto inteira).
-  // Marcas legíveis nas fotos. O título só afirma isso: não diga "clientes" sem confirmação.
+  // Marcas legíveis nas fotos. "trabalho" é o id da foto aberta ao tocar na marca; sem ele, a marca fica parada.
   // Sem "logo" aparece o nome escrito. Com logo autorizado: { nome: "X", logo: "fotos/marcas/x.svg" }
-  tituloMarcas: "Marcas que aparecem nos trabalhos",
+  tituloMarcas: "Marcas em nossos trabalhos",
   marcas: [
-    { nome: "Senac" },
-    { nome: "Sesc" },
-    { nome: "DHL" },
-    { nome: "Banestes" },
-    { nome: "BRDE" },
-    { nome: "Forno de Minas" },
-    { nome: "ESPM" },
-    { nome: "Valgroup" },
-    { nome: "Portos RS" }
+    { nome: "Banestes", logo: "fotos/marcas/banestes.png", trabalho: "DF7wlYrxyGA" },
+    { nome: "BRDE", logo: "fotos/marcas/brde.png", trabalho: "DBJ4XrLpsxa" },
+    { nome: "Forno de Minas", logo: "fotos/marcas/forno.png", trabalho: "DDIBph1J9P3" },
+    { nome: "Valgroup", logo: "fotos/marcas/valgroup.png", trabalho: "DAwTdkNpAvJ" }
   ],
   fotos: [
     {"id": "DWB3AOVjjgp", "categoria": "Garrafas", "nome": "Squeeze preto com logotipo", "destaque": true, "corte": true, "w": 480, "h": 600},
@@ -44,3 +39,5 @@ const SITE = {
     {"id": "C451JMtLUqb", "categoria": "Copos e canecas", "nome": "Canecas brancas com arte colorida", "destaque": false, "w": 480, "h": 480},
   ],
 };
+
+if (typeof module !== "undefined") module.exports = SITE;
