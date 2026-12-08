@@ -13,7 +13,11 @@ const SITE = {
     { nome: "Banestes", logo: "fotos/marcas/banestes.png", trabalho: "DF7wlYrxyGA" },
     { nome: "BRDE", logo: "fotos/marcas/brde.png", trabalho: "DBJ4XrLpsxa" },
     { nome: "Forno de Minas", logo: "fotos/marcas/forno.png", trabalho: "DDIBph1J9P3" },
-    { nome: "Valgroup", logo: "fotos/marcas/valgroup.png", trabalho: "DAwTdkNpAvJ" }
+    { nome: "Valgroup", logo: "fotos/marcas/valgroup.png", trabalho: "DAwTdkNpAvJ" },
+    { nome: "DHL", logo: "fotos/marcas/dhl.svg", trabalho: "DAqXFfoJf1y" },
+    { nome: "ESPM", logo: "fotos/marcas/espm.png", trabalho: "DWB3AOVjjgp" },
+    { nome: "Senac", logo: "fotos/marcas/senac.svg" },
+    { nome: "Sesc", logo: "fotos/marcas/sesc.png" }
   ],
   fotos: [
     {"id": "DWB3AOVjjgp", "categoria": "Garrafas", "nome": "Squeeze preto com logotipo", "destaque": true, "corte": true, "w": 480, "h": 600},
