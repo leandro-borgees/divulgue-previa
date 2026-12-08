@@ -5,7 +5,7 @@ function linkOrcamento(whatsapp, instagram, trabalho) {
   if (!/^55\d{10,11}$/.test(numero)) return instagram;
   const texto = trabalho
     ? `Olá! Vi o trabalho ${trabalho} no site da Divulgue. Tenho uma peça semelhante e quero saber se dá para fazer uma gravação nela. Posso enviar uma foto?`
-    : "Olá! Vi o site da Divulgue e quero um orçamento de gravação. Posso enviar uma foto da peça e da arte por aqui?";
+    : "Olá! Vi o site da Divulgue e quero um orçamento de gravação.";
   return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 }
 

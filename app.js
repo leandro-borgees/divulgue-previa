@@ -19,7 +19,15 @@ function cartao(foto) {
   img.src = `fotos/web/${foto.id}-480.jpg`;
   const nome = document.createElement("span");
   nome.textContent = foto.nome;
-  botao.append(img, nome);
+  const quadro = document.createElement("span");
+  quadro.className = "quadro";
+  const lupa = document.createElement("span");
+  lupa.className = "lupa";
+  lupa.textContent = "Ampliar";
+  lupa.setAttribute("aria-hidden", "true");
+  quadro.append(img, lupa);
+  nome.className = "legenda";
+  botao.append(quadro, nome);
   botao.addEventListener("click", () => abrir(foto, botao));
   li.append(botao);
   return li;
