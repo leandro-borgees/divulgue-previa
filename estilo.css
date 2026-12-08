@@ -104,24 +104,22 @@ nav a:hover { background: rgb(255 255 255 / .12); color: #fff; }
 
 /* marcas: a única faixa clara, uma pausa na rolagem */
 .miolo.marcas { width: auto; padding-inline: max(20px, (100% - 1200px) / 2); }
-.marcas { padding-block: 36px; color: var(--grafite); background: linear-gradient(180deg, #d5e0ec, var(--mineral-claro) 40%, #d5e0ec); }
-.marcas h2 { margin-bottom: 16px; font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; text-align: center; }
-.marcas ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.marcas { padding-block: 56px 64px; color: var(--grafite); background: linear-gradient(180deg, #d5e0ec, var(--mineral-claro) 40%, #d5e0ec); }
+.marcas h2 { margin-bottom: 32px; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.025em; text-align: center; }
+.marcas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .marcas li { display: grid; }
-/* mesma área para todas; a escala de cada uma é ajustada abaixo */
-.marcas li > img, .marcas button { place-self: stretch; display: grid; place-items: center; height: 76px; }
-.marcas button { position: relative; padding: 0; border: 1px solid transparent; border-radius: 10px; background: none; cursor: zoom-in; transition: background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
-.marcas button::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 16px; height: 2px; translate: -50% 0; background: #b9633a; opacity: .45; transition: width .18s, opacity .18s; }
-.marcas button:hover, .marcas button:focus-visible { background: #fff; border-color: #c3d0e0; box-shadow: 0 12px 22px -16px rgb(11 20 54 / .6); transform: translateY(-2px); }
-.marcas button:hover::after, .marcas button:focus-visible::after { width: 36px; opacity: 1; }
+.marcas li > img, .marcas button { place-self: stretch; display: grid; place-items: center; width: 100%; height: 128px; border-radius: 12px; background: #fff; box-shadow: 0 16px 28px -22px rgb(11 20 54 / .55); }
+.marcas button { position: relative; padding: 0 16px; border: 1px solid #c9d6e6; cursor: zoom-in; transition: border-color .18s, box-shadow .18s, transform .18s; }
+.marcas button::after { content: ""; position: absolute; bottom: 10px; left: 50%; width: 20px; height: 2px; translate: -50% 0; background: #b9633a; opacity: .5; transition: width .18s, opacity .18s; }
+.marcas button:hover, .marcas button:focus-visible { border-color: #b9633a; box-shadow: 0 20px 30px -18px rgb(11 20 54 / .6); transform: translateY(-3px); }
+.marcas button:hover::after, .marcas button:focus-visible::after { width: 44px; opacity: 1; }
 .marcas button:focus-visible { outline-color: var(--acao); }
-.marcas img { width: 100%; height: 38px; max-width: 112px; object-fit: contain; }
-.marcas li > img { height: 76px; padding-block: 19px; }
-.marcas img[alt="Forno de Minas"] { height: 52px; }
-.marcas img[alt="Banestes"], .marcas img[alt="Valgroup"] { height: 32px; }
-.marcas img[alt="DHL"] { max-width: 100px; }
-.marcas img[alt="ESPM"] { max-width: 84px; height: 30px; }
-.marcas li > img[alt="Senac"], .marcas li > img[alt="Sesc"] { padding-block: 17px; max-width: 100px; justify-self: center; }
+.marcas img { width: 100%; height: 60px; max-width: 180px; object-fit: contain; }
+.marcas li > img { height: 128px; max-width: none; padding: 34px 16px; border: 1px solid #c9d6e6; }
+.marcas img[alt="Forno de Minas"] { height: 84px; }
+.marcas img[alt="Banestes"], .marcas img[alt="Valgroup"] { height: 50px; }
+.marcas img[alt="DHL"] { max-width: 164px; }
+.marcas img[alt="ESPM"] { max-width: 136px; height: 48px; }
 
 .como { overflow: hidden; padding-block: 56px; background: radial-gradient(45% 50% at 80% 50%, var(--luz), transparent), linear-gradient(180deg, #34567f, var(--mineral-fundo) 45%, var(--noite)); }
 .como .miolo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 72px; align-items: center; }
@@ -180,8 +178,7 @@ dialog p { margin-block: 12px 24px; color: var(--claro-suave); }
 dialog .botao { width: 100%; }
 .fechar { width: 100%; min-height: 48px; margin-top: 8px; background: none; border: 0; color: var(--claro); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 
-@media (max-width: 1100px) { .marcas ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
-@media (max-width: 600px) { .marcas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; } .marcas li > img, .marcas button { height: 66px; } }
+@media (max-width: 600px) { .marcas { padding-block: 36px 40px; } .marcas h2 { margin-bottom: 20px; } .marcas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .marcas li > img, .marcas button { height: 92px; } .marcas li > img { padding: 22px 14px; } .marcas img { height: 46px; max-width: 128px; } .marcas img[alt="Forno de Minas"] { height: 62px; } .marcas img[alt="Banestes"], .marcas img[alt="Valgroup"], .marcas img[alt="ESPM"] { height: 38px; } .marcas li > img { height: 92px; max-width: none; } }
 @media (max-width: 700px) { .projeto { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px; } .projeto img { width: 96px; height: 80px; } .projeto .botao { grid-column: 1 / -1; } dialog figure { margin: 0 0 14px; } dialog figure img { max-width: 120px; } }
 
 @keyframes subir { from { opacity: 0; transform: translateY(10px); } }

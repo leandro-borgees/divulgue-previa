@@ -8,7 +8,7 @@ const SITE = {
   // corte: true usa o recorte fotos/web/<id>-card.jpg na grade (a ampliação mostra a foto inteira).
   // Marcas legíveis nas fotos. "trabalho" é o id da foto aberta ao tocar na marca; sem ele, a marca fica parada.
   // Sem "logo" aparece o nome escrito. Com logo autorizado: { nome: "X", logo: "fotos/marcas/x.svg" }
-  tituloMarcas: "Marcas em nossos trabalhos",
+  tituloMarcas: "Marcas que já estão em nossos trabalhos",
   marcas: [
     { nome: "Banestes", logo: "fotos/marcas/banestes.png", trabalho: "DF7wlYrxyGA" },
     { nome: "BRDE", logo: "fotos/marcas/brde.png", trabalho: "DBJ4XrLpsxa" },
