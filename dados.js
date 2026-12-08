@@ -6,6 +6,20 @@ const SITE = {
   // destaque: true aparece de início; o resto fica em "Ver todos os trabalhos".
   // Imagens: fotos/web/<id>-480.jpg e <id>-1080.jpg
   // corte: true usa o recorte fotos/web/<id>-card.jpg na grade (a ampliação mostra a foto inteira).
+  // Marcas legíveis nas fotos. O título só afirma isso: não diga "clientes" sem confirmação.
+  // Sem "logo" aparece o nome escrito. Com logo autorizado: { nome: "X", logo: "fotos/marcas/x.svg" }
+  tituloMarcas: "Marcas que aparecem nos trabalhos",
+  marcas: [
+    { nome: "Senac" },
+    { nome: "Sesc" },
+    { nome: "DHL" },
+    { nome: "Banestes" },
+    { nome: "BRDE" },
+    { nome: "Forno de Minas" },
+    { nome: "ESPM" },
+    { nome: "Valgroup" },
+    { nome: "Portos RS" }
+  ],
   fotos: [
     {"id": "DWB3AOVjjgp", "categoria": "Garrafas", "nome": "Squeeze preto com logotipo", "destaque": true, "corte": true, "w": 480, "h": 600},
     {"id": "DD0TvXIpUor", "categoria": "Outras peças", "nome": "Caixa para vinho com desenho", "destaque": true, "corte": true, "w": 480, "h": 600},

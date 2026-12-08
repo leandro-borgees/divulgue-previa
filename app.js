@@ -58,6 +58,26 @@ function desenhar() {
   for (const b of el("filtros").children) b.setAttribute("aria-pressed", String(b.textContent === categoria));
 }
 
+function mostrarMarcas() {
+  if (!SITE.tituloMarcas || !SITE.marcas.length) return;
+  el("marcas-titulo").textContent = SITE.tituloMarcas;
+  el("marcas-lista").replaceChildren(...SITE.marcas.map((marca) => {
+    const li = document.createElement("li");
+    if (!marca.logo) {
+      li.textContent = marca.nome;
+      return li;
+    }
+    const img = document.createElement("img");
+    img.src = marca.logo;
+    img.alt = marca.nome;
+    img.loading = "lazy";
+    li.append(img);
+    return li;
+  }));
+  el("marcas").hidden = false;
+}
+mostrarMarcas();
+
 for (const nome of SITE.categorias) {
   const b = document.createElement("button");
   b.type = "button";
