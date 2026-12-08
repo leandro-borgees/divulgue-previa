@@ -90,4 +90,16 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && topo.classList.contains("aberto")) { menu(false); abrirMenu.focus(); }
 });
 
+// Entrada discreta das seções de baixo, uma vez cada.
+if ("IntersectionObserver" in window) {
+  const olho = new IntersectionObserver((itens) => {
+    for (const item of itens) {
+      if (!item.isIntersecting) continue;
+      item.target.classList.add("entrou");
+      olho.unobserve(item.target);
+    }
+  }, { rootMargin: "0px 0px -40px" });
+  for (const alvo of document.querySelectorAll("#trabalhos .titulo, .como .miolo, .sobre, .duvidas .miolo, .contato .miolo")) olho.observe(alvo);
+}
+
 desenhar();
