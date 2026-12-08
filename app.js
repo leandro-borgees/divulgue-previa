@@ -137,7 +137,7 @@ if ("IntersectionObserver" in window) {
       olho.unobserve(item.target);
     }
   }, { rootMargin: "0px 0px -40px" });
-  for (const alvo of document.querySelectorAll("#trabalhos .titulo, .como .miolo, .sobre .miolo, .duvidas .miolo, .contato .miolo")) olho.observe(alvo);
+  for (const alvo of document.querySelectorAll("#trabalhos .titulo, .como .miolo, .duvidas .miolo, .contato .miolo")) olho.observe(alvo);
 }
 
 desenhar();

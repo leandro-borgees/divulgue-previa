@@ -137,11 +137,6 @@ nav a:hover { background: rgb(255 255 255 / .12); color: #fff; }
 .passos li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: 10px; width: 1px; background: var(--cobre-claro); opacity: .4; }
 .passos p { color: var(--claro-suave); }
 
-.sobre { padding-block: 56px 24px; background: #101d45; }
-.sobre .miolo > * { max-width: 52ch; }
-.sobre .apoio { margin-block: 14px 8px; color: var(--cobre-claro); font-size: 1.5rem; font-weight: 500; line-height: 1.25; }
-.sobre p:last-child { color: var(--claro-suave); }
-.sobre h2, .duvidas h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
 
 .duvidas { padding-block: 40px 88px; background: linear-gradient(180deg, #101d45, var(--marinho)); }
 .duvidas .miolo { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
