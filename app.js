@@ -1,0 +1,81 @@
+const el = (id) => document.getElementById(id);
+const ampliada = el("ampliada");
+let categoria = "Todos";
+let todos = false;
+let origem = null;
+
+function cartao(foto) {
+  const li = document.createElement("li");
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.dataset.id = foto.id;
+  const img = document.createElement("img");
+  img.loading = "lazy";
+  img.width = foto.w;
+  img.height = foto.h;
+  img.alt = ""; // o nome logo abaixo já descreve o botão
+  img.sizes = "(max-width: 700px) 50vw, 280px";
+  img.srcset = `fotos/web/${foto.id}-480.jpg 480w, fotos/web/${foto.id}-1080.jpg 1080w`;
+  img.src = `fotos/web/${foto.id}-480.jpg`;
+  const nome = document.createElement("span");
+  nome.textContent = foto.nome;
+  botao.append(img, nome);
+  botao.addEventListener("click", () => abrir(foto, botao));
+  li.append(botao);
+  return li;
+}
+
+function abrir(foto, botao) {
+  origem = botao;
+  const img = el("ampliada-img");
+  img.removeAttribute("src"); // não mostrar a foto anterior
+  img.src = `fotos/web/${foto.id}-1080.jpg`;
+  img.alt = foto.nome;
+  el("ampliada-nome").textContent = foto.nome;
+  el("ampliada-pedir").href = linkOrcamento(SITE.whatsapp, SITE.instagram, foto.nome);
+  ampliada.showModal();
+}
+ampliada.addEventListener("close", () => origem && origem.focus());
+
+function desenhar() {
+  const daCategoria = filtrarFotos(SITE.fotos, categoria);
+  // De início só os destaques; com filtro ou "ver todos", a categoria inteira.
+  const lista = todos || categoria !== "Todos" ? daCategoria : daCategoria.filter((f) => f.destaque);
+  el("galeria").replaceChildren(...lista.map(cartao));
+  el("ver-todos").hidden = lista.length === daCategoria.length;
+  for (const b of el("filtros").children) b.setAttribute("aria-pressed", String(b.textContent === categoria));
+}
+
+for (const nome of SITE.categorias) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = nome;
+  b.addEventListener("click", () => { categoria = nome; desenhar(); });
+  el("filtros").append(b);
+}
+
+el("ver-todos").addEventListener("click", () => {
+  const antes = el("galeria").children.length;
+  todos = true;
+  desenhar();
+  el("galeria").children[antes]?.querySelector("button").focus();
+});
+
+for (const a of document.querySelectorAll(".geral")) a.href = linkOrcamento(SITE.whatsapp, SITE.instagram);
+
+// Menu do celular. Sem JavaScript os links ficam visíveis.
+const abrirMenu = el("abrir-menu");
+const topo = document.querySelector(".topo");
+function menu(aberto) {
+  topo.classList.toggle("aberto", aberto);
+  abrirMenu.setAttribute("aria-expanded", String(aberto));
+}
+abrirMenu.hidden = false;
+topo.classList.add("com-js");
+abrirMenu.addEventListener("click", () => menu(abrirMenu.getAttribute("aria-expanded") !== "true"));
+el("menu").addEventListener("click", (e) => { if (e.target.closest("a")) menu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && topo.classList.contains("aberto")) { menu(false); abrirMenu.focus(); }
+});
+
+desenhar();
