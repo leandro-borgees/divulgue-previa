@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio | Divulgue Gravações</title>
+  <meta name="description" content="Trabalhos de personalização realizados pela Divulgue: copos, canecas, garrafas e outras peças.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Portfólio | Divulgue Gravações">
+  <meta property="og:description" content="Trabalhos de personalização realizados pela Divulgue: copos, canecas, garrafas e outras peças.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3fd1'/><text x='16' y='23' font-size='20' font-family='sans-serif' text-anchor='middle' fill='white'>D</text></svg>">
+</head>
+<body class="pagina-portfolio">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="miolo">
+      <a class="marca" href="index.html">Divulgue <span>Gravações</span></a>
+      <nav id="menu" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html" aria-current="page">Portfólio</a>
+        <a href="index.html#como">Como funciona</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+      <a class="botao pequeno geral" href="https://wa.me/5511968377421?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Divulgue%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20personaliza%C3%A7%C3%A3o.%20Posso%20enviar%20a%20foto%20da%20pe%C3%A7a%2C%20a%20arte%20e%20a%20quantidade%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+      <button id="abrir-menu" class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="intro">
+      <div class="miolo">
+        <p class="sobretitulo">Projetos realizados</p>
+        <h1>Nosso portfólio.</h1>
+        <p>Inspire-se com as possibilidades de personalização.</p>
+      </div>
+    </section>
+
+    <section class="acervo" aria-label="Trabalhos">
+      <div class="miolo">
+        <div class="ferramentas">
+          <form id="busca-form" role="search">
+            <label class="so-leitor" for="busca">Buscar trabalhos</label>
+            <input id="busca" type="search" placeholder="Buscar: copo, caderno, garrafa..." autocomplete="off" enterkeyhint="search">
+          </form>
+          <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+        </div>
+        <div id="resultados">
+          <p id="contagem" class="contagem" aria-live="polite"></p>
+          <ul id="grade" class="grade"></ul>
+          <div id="vazio" class="vazio" hidden>
+            <h2>Nada com essa busca</h2>
+            <p>Tente outra palavra ou veja todos os trabalhos. Se a sua peça não aparece aqui, mande uma foto: a gente avalia.</p>
+            <div class="acoes">
+              <button id="limpar" class="botao" type="button">Limpar busca</button>
+              <a class="geral" target="_blank" rel="noopener">Perguntar pelo WhatsApp</a>
+            </div>
+          </div>
+          <nav id="paginas" class="paginas" aria-label="Páginas do portfólio" hidden><ul id="paginas-lista"></ul></nav>
+        </div>
+        <noscript><p>Veja os trabalhos no <a href="https://www.instagram.com/divulguegravacoes/">Instagram da Divulgue</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="miolo">
+      <div><strong>Divulgue Gravações</strong>Personalização de peças</div>
+      <ul>
+        <li><a class="geral" href="https://wa.me/5511968377421?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Divulgue%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20personaliza%C3%A7%C3%A3o.%20Posso%20enviar%20a%20foto%20da%20pe%C3%A7a%2C%20a%20arte%20e%20a%20quantidade%3F" target="_blank" rel="noopener">WhatsApp (11) 96837-7421</a></li>
+        <li><a href="https://www.instagram.com/divulguegravacoes/" target="_blank" rel="noopener">Instagram @divulguegravacoes</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="funcoes.js"></script>
+  <script src="comum.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>

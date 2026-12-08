@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabalho | Divulgue Gravações</title>
+  <meta name="description" content="Trabalho de personalização da Divulgue Gravações.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Trabalho | Divulgue Gravações">
+  <meta property="og:description" content="Trabalho de personalização da Divulgue Gravações.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3fd1'/><text x='16' y='23' font-size='20' font-family='sans-serif' text-anchor='middle' fill='white'>D</text></svg>">
+</head>
+<body class="pagina-projeto">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="miolo">
+      <a class="marca" href="index.html">Divulgue <span>Gravações</span></a>
+      <nav id="menu" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="index.html#como">Como funciona</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+      <a class="botao pequeno geral" href="https://wa.me/5511968377421?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Divulgue%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20personaliza%C3%A7%C3%A3o.%20Posso%20enviar%20a%20foto%20da%20pe%C3%A7a%2C%20a%20arte%20e%20a%20quantidade%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+      <button id="abrir-menu" class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="miolo">
+      <a class="voltar" href="portfolio.html"><span aria-hidden="true">←</span> Voltar ao portfólio</a>
+
+      <noscript><p>Veja os trabalhos no <a href="https://www.instagram.com/divulguegravacoes/">Instagram da Divulgue</a>.</p></noscript>
+
+      <article id="peca" class="peca" hidden>
+        <div class="fotos">
+          <button id="ampliar" class="quadro-principal" type="button" aria-label="Ampliar foto">
+            <img id="principal" alt="" width="1080" height="1350" fetchpriority="high">
+            <span class="lupa" aria-hidden="true">Ampliar</span>
+          </button>
+          <div id="miniaturas" class="miniaturas" role="group" aria-label="Fotos do trabalho" hidden></div>
+        </div>
+        <div class="ficha">
+          <a id="categoria" class="categoria"></a>
+          <h1 id="nome"></h1>
+          <p id="descricao"></p>
+          <dl class="dados">
+            <div><dt>Material</dt><dd id="material"></dd></div>
+            <div><dt>Acabamento</dt><dd id="acabamento"></dd></div>
+          </dl>
+          <div class="convite">
+            <h2>Gostou deste trabalho?</h2>
+            <p>Podemos avaliar sua peça para fazer uma personalização semelhante. As fotos são exemplos de serviço, não peças à venda.</p>
+            <a id="pedir" class="botao" target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </div>
+      </article>
+
+      <div id="nao-achou" class="vazio" hidden>
+        <h1>Trabalho não encontrado</h1>
+        <p>O endereço pode ter mudado. Veja os trabalhos disponíveis no portfólio.</p>
+        <a class="botao voltar" href="portfolio.html">Ir para o portfólio</a>
+      </div>
+
+      <section id="relacionados" class="relacionados" aria-labelledby="relacionados-titulo" hidden>
+        <h2 id="relacionados-titulo">Na mesma categoria</h2>
+        <ul id="relacionados-grade" class="grade"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="miolo">
+      <div><strong>Divulgue Gravações</strong>Personalização de peças</div>
+      <ul>
+        <li><a class="geral" href="https://wa.me/5511968377421?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Divulgue%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20personaliza%C3%A7%C3%A3o.%20Posso%20enviar%20a%20foto%20da%20pe%C3%A7a%2C%20a%20arte%20e%20a%20quantidade%3F" target="_blank" rel="noopener">WhatsApp (11) 96837-7421</a></li>
+        <li><a href="https://www.instagram.com/divulguegravacoes/" target="_blank" rel="noopener">Instagram @divulguegravacoes</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="zoom" aria-label="Foto ampliada">
+    <img id="zoom-img" alt="">
+    <form method="dialog"><button class="fechar">Fechar</button></form>
+  </dialog>
+
+  <script src="dados.js"></script>
+  <script src="funcoes.js"></script>
+  <script src="comum.js"></script>
+  <script src="projeto.js"></script>
+</body>
+</html>
