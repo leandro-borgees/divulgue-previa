@@ -50,21 +50,20 @@
 
     <section id="trabalhos" class="miolo bloco">
       <div class="titulo">
-        <h2>Trabalhos de personalização</h2>
-        <p>Exemplos de trabalhos realizados. Toque em um para ver a foto inteira.</p>
+        <h2>Peças que já <span>personalizamos</span></h2>
+        <p>Trabalhos feitos em peças de clientes. Toque em um para ver a foto original.</p>
       </div>
-      <article class="destaque" aria-labelledby="destaque-nome">
-        <img class="inteira" src="fotos/web/destaque.jpg" width="1080" height="1350" loading="lazy" alt="Caderno azul, caneta e caderno preto personalizados com a marca Banestes">
-        <div>
-          <h3 id="destaque-nome">Kit de cadernos e caneta Banestes</h3>
-          <p>Três peças com a mesma identidade: capa, corpo da caneta e caderno maior.</p>
-          <figure><img src="fotos/web/destaque-detalhe.jpg" width="400" height="320" loading="lazy" alt="Detalhe da frase aplicada na capa azul"><figcaption>Detalhe da aplicação na capa.</figcaption></figure>
-          <a id="destaque-pedir" class="botao" href="https://www.instagram.com/divulguegravacoes/" target="_blank" rel="noopener">Personalizar uma peça parecida</a>
-        </div>
-      </article>
       <div id="filtros" class="filtros" role="group" aria-label="Filtrar trabalhos"></div>
       <ul id="galeria" class="galeria"></ul>
       <button id="ver-todos" class="botao contorno" type="button" hidden>Ver todos os trabalhos</button>
+      <article class="projeto" aria-labelledby="projeto-nome">
+        <img src="fotos/web/destaque-detalhe.jpg" width="400" height="320" loading="lazy" alt="Detalhe da frase aplicada na capa azul">
+        <div>
+          <h3 id="projeto-nome">Kit de cadernos e caneta Banestes</h3>
+          <p>Três peças com a mesma identidade.</p>
+        </div>
+        <button id="projeto-abrir" class="botao contorno" type="button">Ver detalhes <span aria-hidden="true">→</span></button>
+      </article>
       <noscript><p>Veja os trabalhos no <a href="https://www.instagram.com/divulguegravacoes/">Instagram da Divulgue</a>.</p></noscript>
     </section>
 
@@ -87,11 +86,11 @@
       </div>
     </section>
 
-    <section id="sobre" class="miolo bloco sobre">
-      <h2>Sobre a Divulgue</h2>
-      <div class="frase">
-        <blockquote>A peça é sua. <span>O nosso trabalho é colocar a sua marca nela com cuidado.</span></blockquote>
-        <p>Personalização com nomes, logotipos e artes na peça que você já tem.</p>
+    <section id="sobre" class="sobre">
+      <div class="miolo">
+        <h2>Sobre a Divulgue</h2>
+        <p class="apoio">A peça é sua. A gente cuida da personalização.</p>
+        <p>Cada peça é avaliada antes: o material e a arte definem a técnica indicada.</p>
       </div>
     </section>
 
@@ -109,8 +108,10 @@
 
     <section id="contato" class="contato">
       <div class="miolo">
-        <h2>Quer personalizar uma peça?</h2>
-        <p>Envie uma foto da peça, o que você quer aplicar e a quantidade.</p>
+        <div>
+          <h2>Quer personalizar uma peça?</h2>
+          <p>Envie uma foto da peça, o que você quer aplicar e a quantidade.</p>
+        </div>
         <a class="botao geral" href="https://wa.me/5511968377421?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Divulgue%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20personaliza%C3%A7%C3%A3o.%20Posso%20enviar%20a%20foto%20da%20pe%C3%A7a%2C%20a%20arte%20e%20a%20quantidade%3F" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a>
       </div>
     </section>
@@ -130,6 +131,7 @@
     <img id="ampliada-img" alt="">
     <div>
       <h3 id="ampliada-nome"></h3>
+      <figure id="ampliada-detalhe" hidden><img alt="Detalhe da aplicação" width="400" height="320"><figcaption>Detalhe da aplicação na capa.</figcaption></figure>
       <p>Trabalho realizado. Para uma peça parecida, a técnica é indicada conforme o material e a arte.</p>
       <a id="ampliada-pedir" class="botao" target="_blank" rel="noopener">Quero personalizar uma peça parecida</a>
       <form method="dialog"><button class="fechar">Fechar</button></form>

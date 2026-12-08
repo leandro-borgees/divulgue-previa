@@ -26,12 +26,12 @@ function cartao(foto) {
   const quadro = document.createElement("span");
   quadro.className = "quadro";
   const lupa = document.createElement("span");
-  lupa.className = "lupa";
-  lupa.textContent = "Ampliar";
+  lupa.className = "detalhes";
+  lupa.textContent = "Ver detalhes →";
   lupa.setAttribute("aria-hidden", "true");
-  quadro.append(img, lupa);
+  quadro.append(img);
   nome.className = "legenda";
-  botao.append(quadro, nome);
+  botao.append(quadro, nome, lupa);
   botao.addEventListener("click", () => abrir(foto, botao));
   li.append(botao);
   return li;
@@ -45,6 +45,9 @@ function abrir(foto, botao) {
   img.alt = foto.nome;
   el("ampliada-nome").textContent = foto.nome;
   el("ampliada-pedir").href = linkOrcamento(SITE.whatsapp, SITE.instagram, foto.nome);
+  const detalhe = el("ampliada-detalhe");
+  detalhe.hidden = !foto.detalhe;
+  if (foto.detalhe) detalhe.querySelector("img").src = foto.detalhe;
   ampliada.showModal();
 }
 ampliada.addEventListener("close", () => origem && origem.focus());
@@ -80,9 +83,9 @@ function mostrarMarcas() {
     }
     const botao = document.createElement("button");
     botao.type = "button";
-    const ver = document.createElement("small");
-    ver.textContent = "Ver trabalho";
-    botao.append(sinal, ver);
+    botao.title = "Ver trabalho";
+    botao.setAttribute("aria-label", `Ver trabalho: ${marca.nome}`);
+    botao.append(sinal);
     botao.addEventListener("click", () => abrir(foto, botao));
     li.append(botao);
     return li;
@@ -106,7 +109,7 @@ el("ver-todos").addEventListener("click", () => {
   el("galeria").children[antes]?.querySelector("button").focus();
 });
 
-el("destaque-pedir").href = linkOrcamento(SITE.whatsapp, SITE.instagram, "Kit de cadernos e caneta Banestes");
+el("projeto-abrir").addEventListener("click", () => abrir(SITE.fotos.find((f) => f.id === SITE.projeto), el("projeto-abrir")));
 
 for (const a of document.querySelectorAll(".geral")) a.href = linkOrcamento(SITE.whatsapp, SITE.instagram);
 
@@ -134,7 +137,7 @@ if ("IntersectionObserver" in window) {
       olho.unobserve(item.target);
     }
   }, { rootMargin: "0px 0px -40px" });
-  for (const alvo of document.querySelectorAll("#trabalhos .titulo, .como .miolo, .sobre, .duvidas .miolo, .contato .miolo")) olho.observe(alvo);
+  for (const alvo of document.querySelectorAll("#trabalhos .titulo, .como .miolo, .sobre .miolo, .duvidas .miolo, .contato .miolo")) olho.observe(alvo);
 }
 
 desenhar();
